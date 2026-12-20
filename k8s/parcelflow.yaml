@@ -107,7 +107,7 @@ spec:
           command: ["sh", "-c", "until nc -z mongo 27017; do echo waiting for mongo; sleep 2; done"]
       containers:
         - name: backend
-          image: aaminaaabatool/parcelflow-backend:6
+          image: aaminaaabatool/parcelflow-backend:7
           ports:
             - containerPort: 5000
           envFrom:
@@ -169,7 +169,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: aaminaaabatool/parcelflow-frontend:6
+          image: aaminaaabatool/parcelflow-frontend:7
           ports:
             - containerPort: 80
           readinessProbe:
