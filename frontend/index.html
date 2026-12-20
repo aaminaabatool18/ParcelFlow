@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParcelFlow | Management Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+          <h2>ParcelFlow</h2>
+          <span>MANAGEMENT SYSTEM</span>
+        </div>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+
+      <a href="#overview" class="nav-item active">
+        <span>▦</span> Overview
+      </a>
+      <a href="#register" class="nav-item">
+        <span>＋</span> Register Parcel
+      </a>
+      <a href="#tracking" class="nav-item">
+        <span>⌕</span> Track Parcel
+      </a>
+      <a href="#update" class="nav-item">
+        <span>↗</span> Update Delivery
+      </a>
+
+      <div class="sidebar-bottom">
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <div>
+            <strong>System Online</strong>
+            <small>ParcelFlow API</small>
+          </div>
+        </div>
+        <div class="sidebar-footer">CSC418 · DevOps Project</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PARCEL OPERATIONS</p>
+          <h1>Dashboard Overview</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="date-label" id="todayDate"></div>
+          <div class="topbar-actions"><button class="refresh-btn" onclick="loadDashboard()">↻ Refresh</button><button class="logout-btn" id="logoutButton">Log out</button></div>
+        </div>
+      </header>
+
+      <section id="overview">
+        <div class="welcome-row">
+          <div>
+            <h2>Good to see you!</h2>
+            <p>Here's what's happening with your deliveries.</p>
+          </div>
+          <span class="live-label"><span class="status-dot"></span> LIVE DATA</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card total-card">
+            <div class="stat-top">
+              <span>Total Parcels</span>
+              <span class="stat-icon">▣</span>
+            </div>
+            <h2 id="totalParcels">—</h2>
+            <small>All registered parcels</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Pending</span>
+              <span class="stat-icon orange">◷</span>
+            </div>
+            <h2 id="pendingParcels">—</h2>
+            <small>Awaiting processing</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>In Transit</span>
+              <span class="stat-icon blue">➜</span>
+            </div>
+            <h2 id="transitParcels">—</h2>
+            <small>Currently on the way</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Delivered</span>
+              <span class="stat-icon green">✓</span>
+            </div>
+            <h2 id="deliveredParcels">—</h2>
+            <small>Successfully delivered</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+
+        <div class="panel" id="register">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">NEW SHIPMENT</p>
+              <h2>Register a Parcel</h2>
+              <p class="panel-subtitle">Enter shipment information to create a new parcel.</p>
+            </div>
+            <span class="heading-icon">＋</span>
+          </div>
+
+          <form id="registerForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="senderName">Sender name</label>
+                <input type="text" id="senderName" placeholder="Enter sender's full name" maxlength="100" required>
+                <input type="tel" id="senderPhone" class="sub-input" placeholder="Sender phone number" maxlength="20" required>
+              </div>
+              <div class="field">
+                <label for="receiverName">Receiver name</label>
+                <input type="text" id="receiverName" placeholder="Enter receiver's full name" maxlength="100" required>
+                <input type="tel" id="receiverPhone" class="sub-input" placeholder="Receiver phone number" maxlength="20" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Origin / Current Branch</label>
+              <select id="currentBranchId" required>
+                <option value="">Select branch</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Weight (kg)</label>
+                <input type="number" id="weight" min="0.01" step="0.01" placeholder="e.g. 2.5" required>
+              </div>
+              <div class="field">
+                <label>Category</label>
+                <select id="category" required>
+                  <option value="">Select category</option>
+                  <option>Documents</option>
+                  <option>Electronics</option>
+                  <option>Clothing</option>
+                  <option>Food</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Description</label>
+              <textarea id="description" rows="3" placeholder="Brief parcel description"></textarea>
+            </div>
+
+            <button type="submit" class="primary-btn">Register Parcel <span>→</span></button>
+          </form>
+          <div id="registerMessage" class="message"></div>
+        </div>
+
+        <div class="right-column">
+
+          <div class="panel" id="tracking">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">SHIPMENT LOOKUP</p>
+                <h2>Track a Parcel</h2>
+                <p class="panel-subtitle">Find a shipment using its tracking number.</p>
+              </div>
+              <span class="heading-icon">⌕</span>
+            </div>
+
+            <form id="trackingForm">
+              <div class="search-row">
+                <input type="text" id="trackingNumber" placeholder="e.g. PK100001" required>
+                <button type="submit" class="primary-btn search-btn">Search</button>
+              </div>
+            </form>
+
+            <div id="trackingResult" class="tracking-result">
+              <div class="empty-state">
+                <span>⌕</span>
+                <p>Enter a tracking number to view shipment details.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="update">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">DELIVERY OPERATIONS</p>
+                <h2>Update Delivery</h2>
+                <p class="panel-subtitle">Record a new shipment status and location.</p>
+              </div>
+              <span class="heading-icon">↗</span>
+            </div>
+
+            <form id="updateForm">
+              <div class="field">
+                <label>Tracking Number</label>
+                <input type="text" id="updateTrackingNumber" placeholder="Enter tracking number" required>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label>New Status</label>
+                  <select id="newStatus" required>
+                    <option value="">Select status</option>
+                    <option>Pending</option>
+                    <option>Picked Up</option>
+                    <option>In Transit</option>
+                    <option>Delivered</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label>Current Branch</label>
+                  <select id="updateBranchId" required>
+                    <option value="">Select branch</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Remarks</label>
+                <input type="text" id="remarks" placeholder="Optional delivery remarks">
+              </div>
+
+              <button type="submit" class="primary-btn">Update Shipment <span>→</span></button>
+            </form>
+
+            <div id="updateMessage" class="message"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SHIPMENT TIMELINE</p>
+            <h2>Tracking History</h2>
+            <p class="panel-subtitle">Events for the most recently searched parcel.</p>
+          </div>
+        </div>
+        <div id="historyResult">
+          <div class="empty-state">
+            <span>◷</span>
+            <p>Search for a parcel to view its tracking history.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>ParcelFlow Management System</span>
+        <span>CSC418 · DevOps for Cloud Computing</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

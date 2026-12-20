@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParcelFlow | Administrator Login</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-art">
+      <a class="login-brand" href="login.html">
+        <span class="brand-icon">P</span>
+        <span><strong>ParcelFlow</strong><small>MANAGEMENT SYSTEM</small></span>
+      </a>
+      <div class="art-copy">
+        <p class="eyebrow">SMARTER PARCEL OPERATIONS</p>
+        <h1>Every parcel.<br><span>One clear journey.</span></h1>
+        <p>Manage shipments, follow delivery progress and keep every operation moving.</p>
+      </div>
+      <svg class="parcel-illustration" viewBox="0 0 560 390" role="img" aria-label="Illustration of a parcel moving through a delivery network">
+        <defs>
+          <linearGradient id="boxTop" x1="0" x2="1"><stop stop-color="#35c9bf"/><stop offset="1" stop-color="#159b96"/></linearGradient>
+          <linearGradient id="boxSide" x1="0" x2="1"><stop stop-color="#168f8b"/><stop offset="1" stop-color="#0d6d73"/></linearGradient>
+        </defs>
+        <circle cx="286" cy="188" r="157" fill="#ffffff" opacity=".06"/>
+        <circle cx="286" cy="188" r="119" fill="none" stroke="#9de5df" stroke-width="2" stroke-dasharray="5 10" opacity=".5"/>
+        <path d="M68 294 C130 240 165 337 230 282 S354 228 422 276 S485 291 520 247" fill="none" stroke="#8adbd5" stroke-width="3" stroke-dasharray="7 9" opacity=".7"/>
+        <g transform="translate(178 86)">
+          <path d="M15 74 104 28l105 46-104 53z" fill="url(#boxTop)"/>
+          <path d="M15 74v116l90 52V127z" fill="#159b96"/>
+          <path d="M105 127v115l104-52V74z" fill="url(#boxSide)"/>
+          <path d="m60 51 103 48" stroke="#e7fffc" stroke-width="13" opacity=".9"/>
+          <path d="m105 127 1 115" stroke="#e7fffc" stroke-width="13" opacity=".9"/>
+          <path d="m105 127 104-53" stroke="#e7fffc" stroke-width="2" opacity=".4"/>
+          <path d="M15 74 104 28l105 46-104 53z" fill="none" stroke="#d7fffb" stroke-width="2" opacity=".7"/>
+        </g>
+        <g fill="#e8fffc">
+          <circle cx="120" cy="130" r="7"/><circle cx="430" cy="112" r="6"/><circle cx="452" cy="310" r="8"/>
+        </g>
+        <g transform="translate(358 42)">
+          <rect width="105" height="52" rx="12" fill="#fff" opacity=".96"/>
+          <circle cx="20" cy="26" r="7" fill="#20b98f"/>
+          <path d="m17 26 3 3 5-7" fill="none" stroke="#fff" stroke-width="2"/>
+          <path d="M36 20h52M36 29h38" stroke="#7893a5" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(70 246)">
+          <rect width="116" height="54" rx="12" fill="#fff" opacity=".95"/>
+          <path d="M17 34V20h18v14M13 34h27" fill="none" stroke="#159b96" stroke-width="3" stroke-linecap="round"/>
+          <path d="M48 21h53M48 31h38" stroke="#7893a5" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="art-footer"><span class="status-dot"></span> Your parcel operations, in one place</div>
+    </section>
+
+    <section class="login-form-side">
+      <div class="login-card">
+        <div class="login-mobile-brand"><span class="brand-icon">P</span><strong>ParcelFlow</strong></div>
+        <p class="eyebrow">ADMINISTRATOR ACCESS</p>
+        <h2>Welcome back</h2>
+        <p class="login-subtitle">Sign in to manage your parcel operations.</p>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="email">Administrator email</label>
+            <input type="email" id="email" placeholder="admin@parcelflow.local" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+              <button type="button" id="togglePassword" class="password-toggle">Show</button>
+            </div>
+          </div>
+          <button type="submit" id="loginButton" class="primary-btn login-submit">Sign in to dashboard <span>→</span></button>
+          <div id="loginMessage" class="message"></div>
+        </form>
+        <div class="admin-note"><span>♙</span><p><strong>Administrator-only system</strong><br>Public account registration is disabled.</p></div>
+      </div>
+      <footer class="login-footer">ParcelFlow Management System <span>·</span> CSC418 DevOps Project</footer>
+    </section>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>
