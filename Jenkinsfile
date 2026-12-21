@@ -10,6 +10,11 @@ pipeline {
         pollSCM('H/5 * * * *')
     }
 
+    environment {
+        DOCKERHUB_REPO = 'aaminaaabatool'
+        K8S_NAMESPACE  = 'parcelflow'
+    }
+
     stages {
 
         stage('Checkout') {
@@ -73,11 +78,32 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                withCredentials([file(credentialsId: 'aks-kubeconfig', variable: 'KUBECONFIG')]) {
+                    bat 'kubectl set image deployment/backend backend=%DOCKERHUB_REPO%/parcelflow-backend:%BUILD_NUMBER% -n %K8S_NAMESPACE%'
+                    bat 'kubectl set image deployment/frontend frontend=%DOCKERHUB_REPO%/parcelflow-frontend:%BUILD_NUMBER% -n %K8S_NAMESPACE%'
+                    bat 'kubectl rollout status deployment/backend -n %K8S_NAMESPACE% --timeout=180s'
+                    bat 'kubectl rollout status deployment/frontend -n %K8S_NAMESPACE% --timeout=180s'
+                    bat 'kubectl get pods -n %K8S_NAMESPACE%'
+                }
+            }
+            post {
+                failure {
+                    withCredentials([file(credentialsId: 'aks-kubeconfig', variable: 'KUBECONFIG')]) {
+                        bat(returnStatus: true, script: 'kubectl rollout undo deployment/backend -n %K8S_NAMESPACE%')
+                        bat(returnStatus: true, script: 'kubectl rollout undo deployment/frontend -n %K8S_NAMESPACE%')
+                    }
+                    echo 'Deployment failed, so the previous version was restored.'
+                }
+            }
+        }
     }
 
     post {
         success {
-            echo 'ParcelFlow pipeline completed successfully!'
+            echo 'ParcelFlow was tested, published and deployed successfully!'
         }
 
         failure {
