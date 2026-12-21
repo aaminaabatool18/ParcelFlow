@@ -1,5 +1,6 @@
-
 const mongoose = require("mongoose");
+
+const PARCEL_STATUSES = ["Pending", "Picked Up", "In Transit", "Delivered"];
 
 const trackingHistorySchema = new mongoose.Schema(
   {
@@ -53,13 +54,15 @@ const parcelSchema = new mongoose.Schema(
 
     status: {
       type: String,
-      required: true
+      required: true,
+      enum: PARCEL_STATUSES
     },
 
     parcelDetails: {
       weight: {
         type: Number,
-        required: true
+        required: true,
+        min: 0.01
       },
       category: {
         type: String,
@@ -82,4 +85,11 @@ const parcelSchema = new mongoose.Schema(
   }
 );
 
+// Speeds up the statistics page, which counts parcels by status
+parcelSchema.index({ status: 1 });
+
+// Speeds up finding the parcels at one branch with a given status
+parcelSchema.index({ currentBranchId: 1, status: 1 });
+
 module.exports = mongoose.model("Parcel", parcelSchema);
+module.exports.PARCEL_STATUSES = PARCEL_STATUSES;
