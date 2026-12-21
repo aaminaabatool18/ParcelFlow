@@ -164,4 +164,38 @@ describe("ParcelFlow API and administrator authentication", () => {
     expect(response.body.data.totalParcels).toBe(1);
     expect(response.body.data.pending).toBe(1);
   });
+
+  test("Health check reports that the database is connected", async () => {
+    const response = await request(app).get("/api/health");
+    expect(response.statusCode).toBe(200);
+    expect(response.body.database).toBe("connected");
+  });
+
+  test("Should reject an unknown delivery status", async () => {
+    await Parcel.create({
+      trackingNumber: "TEST1005", senderId, receiverId, currentBranchId: branchId,
+      status: "Pending", parcelDetails: { weight: 1, category: "Documents" }, trackingHistory: []
+    });
+    const response = await authed("patch", "/api/parcels/TEST1005/status").send({
+      status: "Lost", branchId: branchId.toString()
+    });
+    expect(response.statusCode).toBe(400);
+  });
+
+  test("Should reject a parcel with zero weight", async () => {
+    const response = await authed("post", "/api/parcels").send({
+      senderId: senderId.toString(),
+      receiverId: receiverId.toString(),
+      currentBranchId: branchId.toString(),
+      weight: 0, category: "Documents"
+    });
+    expect(response.statusCode).toBe(400);
+  });
+
+  test("Database rejects a parcel with an invalid status", async () => {
+    await expect(Parcel.create({
+      trackingNumber: "TEST1006", senderId, receiverId, currentBranchId: branchId,
+      status: "Lost", parcelDetails: { weight: 1, category: "Documents" }, trackingHistory: []
+    })).rejects.toThrow();
+  });
 });
